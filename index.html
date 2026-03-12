@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healing Harmonies | UC Berkeley</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --sage: #7a9e87;
+    --deep-sage: #4a6e57;
+    --terracotta: #c4856a;
+    --rust: #a05a3e;
+    --charcoal: #2c2c2a;
+    --muted: #7a7570;
+    --gold: #c8a96e;
+    --light-sage: #d4e4d9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    transition: background 0.4s, backdrop-filter 0.4s;
+  }
+  nav.scrolled {
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 24px rgba(0,0,0,0.06);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+  .nav-logo span { color: var(--sage); }
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--sage); }
+  .nav-cta {
+    background: var(--deep-sage);
+    color: var(--cream) !important;
+    padding: 0.5rem 1.4rem !important;
+    border-radius: 2px;
+  }
+  .nav-cta:hover { background: var(--sage); color: var(--cream) !important; }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--cream);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% 50%, rgba(122,158,135,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(196,133,106,0.12) 0%, transparent 60%);
+  }
+  .hero-decor {
+    position: absolute;
+    right: -6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 55vw;
+    height: 55vw;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(122,158,135,0.12), rgba(200,169,110,0.08));
+    border: 1px solid rgba(122,158,135,0.2);
+  }
+  .hero-decor2 {
+    position: absolute;
+    right: 4rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38vw;
+    height: 38vw;
+    border-radius: 50%;
+    border: 1px solid rgba(122,158,135,0.12);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 4rem;
+    max-width: 680px;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s ease forwards 0.3s;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--charcoal);
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards 0.5s;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--deep-sage);
+  }
+  .hero-subtitle {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s ease forwards 0.7s;
+  }
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.9s ease forwards 0.9s;
+  }
+  .btn-primary {
+    background: var(--deep-sage);
+    color: var(--cream);
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background 0.3s, transform 0.2s;
+    border-radius: 2px;
+  }
+  .btn-primary:hover { background: var(--sage); transform: translateY(-1px); }
+  .btn-secondary {
+    border: 1px solid var(--charcoal);
+    color: var(--charcoal);
+    padding: 0.85rem 2rem;
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+  .btn-secondary:hover { background: var(--charcoal); color: var(--cream); }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    opacity: 0;
+    animation: fadeIn 1s ease forwards 1.4s;
+  }
+  .hero-scroll span {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: linear-gradient(to bottom, var(--sage), transparent);
+    animation: scrollPulse 2s ease infinite;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 7rem 4rem; }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--charcoal);
+    margin-bottom: 2rem;
+  }
+  .section-title em { font-style: italic; color: var(--deep-sage); }
+  .section-body {
+    font-size: 1rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.85;
+    max-width: 560px;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--charcoal);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  #about .section-label { color: var(--gold); }
+  #about .section-title { color: var(--cream); }
+  #about .section-body { color: rgba(245,240,232,0.65); }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .stat-card {
+    border: 1px solid rgba(245,240,232,0.1);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px;
+    height: 100%;
+    background: var(--sage);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.4s ease;
+  }
+  .stat-card:hover::before { transform: scaleY(1); }
+  .stat-card:hover { border-color: rgba(122,158,135,0.4); }
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--sage);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.5);
+  }
+
+  /* ── WORK ── */
+  #work { background: var(--cream); }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin-top: 4rem;
+  }
+  .work-card {
+    background: var(--warm-white);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+    border: 1px solid rgba(122,158,135,0.1);
+  }
+  .work-card:hover { transform: translateY(-4px); }
+  .work-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--sage), var(--terracotta));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .work-card:hover::after { transform: scaleX(1); }
+  .work-icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .work-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    color: var(--charcoal);
+  }
+  .work-card-body {
+    font-size: 0.9rem;
+    font-weight: 300;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* ── PERFORMANCES ── */
+  #performances { background: var(--light-sage); }
+  .performances-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .video-card {
+    background: var(--charcoal);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    group: true;
+  }
+  .video-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #3a3a38, #2c2c2a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .video-thumb::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(122,158,135,0.2), rgba(196,133,106,0.15));
+  }
+  .play-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(245,240,232,0.15);
+    border: 1px solid rgba(245,240,232,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+    transition: all 0.3s;
+    position: relative;
+    z-index: 1;
+  }
+  .video-card:hover .play-btn {
+    background: var(--sage);
+    border-color: var(--sage);
+    transform: scale(1.1);
+  }
+  .play-btn svg { fill: white; margin-left: 3px; }
+  .video-info {
+    padding: 1.2rem 1.5rem;
+    background: var(--charcoal);
+  }
+  .video-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+  }
+  .video-meta {
+    font-size: 0.72rem;
+    color: rgba(245,240,232,0.45);
+    letter-spacing: 0.08em;
+  }
+
+  /* Video modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.active { display: flex; }
+  .modal-content {
+    background: var(--charcoal);
+    border-radius: 4px;
+    padding: 2rem;
+    max-width: 720px;
+    width: 90%;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: none;
+    border: none;
+    color: var(--cream);
+    font-size: 1.5rem;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 0.2s;
+  }
+  .modal-close:hover { opacity: 1; }
+  .modal-video-placeholder {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #1a1a18, #2c2c2a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .modal-video-placeholder p {
+    color: rgba(245,240,232,0.5);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  /* ── PARTNERS ── */
+  #partners {
+    background: var(--warm-white);
+  }
+  .partners-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .partner-card {
+    border: 1px solid rgba(122,158,135,0.2);
+    padding: 2.5rem 2rem;
+    text-align: center;
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+  .partner-card:hover {
+    border-color: var(--sage);
+    background: rgba(122,158,135,0.04);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(74,110,87,0.08);
+  }
+  .partner-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+  }
+  .partner-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 0.4rem;
+  }
+  .partner-type {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── GET INVOLVED ── */
+  #get-involved {
+    background: var(--deep-sage);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  #get-involved .section-label { color: var(--gold); }
+  #get-involved .section-title { color: var(--cream); }
+  #get-involved .section-body { color: rgba(245,240,232,0.65); }
+  .roles-list {
+    list-style: none;
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .role-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.2rem 1.5rem;
+    border: 1px solid rgba(245,240,232,0.1);
+    transition: all 0.3s;
+    border-radius: 2px;
+  }
+  .role-item:hover {
+    background: rgba(245,240,232,0.05);
+    border-color: rgba(245,240,232,0.25);
+  }
+  .role-icon { font-size: 1.3rem; flex-shrink: 0; padding-top: 1px; }
+  .role-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+  }
+  .role-desc {
+    font-size: 0.82rem;
+    color: rgba(245,240,232,0.5);
+    line-height: 1.6;
+  }
+
+  /* Form */
+  .involvement-form {
+    background: rgba(245,240,232,0.06);
+    padding: 2.5rem;
+    border: 1px solid rgba(245,240,232,0.1);
+    border-radius: 4px;
+  }
+  .form-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.55);
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: rgba(245,240,232,0.06);
+    border: 1px solid rgba(245,240,232,0.12);
+    padding: 0.8rem 1rem;
+    color: var(--cream);
+    font-family: 'Jost', sans-serif;
+    font-size: 0.9rem;
+    transition: border-color 0.25s;
+    outline: none;
+    border-radius: 2px;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(245,240,232,0.25); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--sage); }
+  .form-group select option { background: var(--charcoal); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-submit {
+    width: 100%;
+    background: var(--sage);
+    border: none;
+    color: var(--cream);
+    padding: 0.9rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s;
+    border-radius: 2px;
+    margin-top: 0.5rem;
+  }
+  .form-submit:hover { background: var(--deep-sage); filter: brightness(1.1); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--cream);
+  }
+  .footer-logo span { color: var(--sage); }
+  .footer-tagline {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.35);
+    margin-top: 0.3rem;
+  }
+  .footer-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.45);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+  .footer-links a:hover { color: var(--sage); }
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(245,240,232,0.25);
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+  .stagger > * {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .stagger.visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0s; }
+  .stagger.visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.1s; }
+  .stagger.visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.2s; }
+  .stagger.visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.3s; }
+  .stagger.visible > *:nth-child(5) { opacity: 1; transform: none; transition-delay: 0.4s; }
+  .stagger.visible > *:nth-child(6) { opacity: 1; transform: none; transition-delay: 0.5s; }
+
+  /* ── KEYFRAMES ── */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    to { opacity: 1; }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    #about, #get-involved { grid-template-columns: 1fr; gap: 3rem; }
+    .work-grid, .partners-grid, .video-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    .hero-content { padding: 0 2rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">Healing <span>Harmonies</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Our Work</a></li>
+    <li><a href="#performances">Performances</a></li>
+    <li><a href="#partners">Partners</a></li>
+    <li><a href="#get-involved" class="nav-cta">Get Involved</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-decor"></div>
+  <div class="hero-decor2"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">UC Berkeley · Bay Area</p>
+    <h1 class="hero-title">Music as <em>Medicine</em> for the Soul</h1>
+    <p class="hero-subtitle">Healing Harmonies is a student volunteer organization bringing live music to hospice and memory care patients across the Bay Area — one song at a time.</p>
+    <div class="hero-actions">
+      <a href="#get-involved" class="btn-primary">Join Us</a>
+      <a href="#about" class="btn-secondary">Our Story</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="reveal-left">
+    <p class="section-label">Who We Are</p>
+    <h2 class="section-title">Born from <em>Compassion</em>, Driven by Music</h2>
+    <p class="section-body">Healing Harmonies was founded at UC Berkeley with a simple but profound belief: music transcends the boundaries of memory, illness, and time. We are a community of student musicians, caregivers, and advocates dedicated to bringing the healing power of live music to hospice centers throughout the Bay Area.</p>
+    <br>
+    <p class="section-body">We work primarily with memory care patients living with Alzheimer's disease and dementia — individuals for whom music often opens windows that disease has otherwise closed. Our volunteers perform bedside, in common areas, and at special events, providing comfort and connection to patients and their families alike.</p>
+  </div>
+  <div class="about-stats stagger reveal-right">
+    <div class="stat-card">
+      <div class="stat-number">15+</div>
+      <div class="stat-label">Active Volunteers</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">6</div>
+      <div class="stat-label">Partner Facilities</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">100+</div>
+      <div class="stat-label">Performances</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">∞</div>
+      <div class="stat-label">Lives Touched</div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR WORK -->
+<section id="work">
+  <div class="reveal" style="max-width:600px">
+    <p class="section-label">What We Do</p>
+    <h2 class="section-title">Where <em>Music</em> Meets Meaning</h2>
+  </div>
+  <div class="work-grid stagger" style="margin-top:3.5rem">
+    <div class="work-card">
+      <div class="work-icon">🎵</div>
+      <h3 class="work-card-title">Bedside Performances</h3>
+      <p class="work-card-body">Our volunteers visit patients individually, bringing personalized repertoires chosen with input from care teams and families. These intimate, one-on-one sessions create profound moments of recognition and peace.</p>
+    </div>
+    <div class="work-card">
+      <div class="work-icon">🏥</div>
+      <h3 class="work-card-title">Memory Care Concerts</h3>
+      <p class="work-card-body">We organize monthly ensemble performances in common areas for memory care wings, drawing on the science of music therapy to select songs that resonate with patients' generational memories and lived experiences.</p>
+    </div>
+    <div class="work-card">
+      <div class="work-icon">🎶</div>
+      <h3 class="work-card-title">Family Support Events</h3>
+      <p class="work-card-body">Caring for a loved one in end-of-life care is deeply demanding. We host special performances and sing-alongs that invite families to participate, share, and find comfort alongside their loved ones.</p>
+    </div>
+    <div class="work-card">
+      <div class="work-icon">📚</div>
+      <h3 class="work-card-title">Music Therapy Education</h3>
+      <p class="work-card-body">We partner with UC Berkeley faculty to train our volunteers in evidence-based music therapy techniques, ensuring every visit is thoughtful, trauma-informed, and maximally beneficial to patients.</p>
+    </div>
+    <div class="work-card">
+      <div class="work-icon">🤝</div>
+      <h3 class="work-card-title">Community Outreach</h3>
+      <p class="work-card-body">We host campus events, open rehearsals, and talks to raise awareness about end-of-life care, Alzheimer's, and the role of the arts in healing — building empathy one conversation at a time.</p>
+    </div>
+    <div class="work-card">
+      <div class="work-icon">🎓</div>
+      <h3 class="work-card-title">Volunteer Training</h3>
+      <p class="work-card-body">All new members receive structured training covering dementia care fundamentals, communication strategies for memory care patients, and performance techniques that prioritize the patient's experience above all.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PERFORMANCES -->
+<section id="performances">
+  <div class="performances-header reveal">
+    <div>
+      <p class="section-label">Clips & Highlights</p>
+      <h2 class="section-title">See Us <em>Perform</em></h2>
+    </div>
+    <p style="font-size:0.85rem;color:var(--muted);max-width:340px;line-height:1.7">A glimpse into the quiet, powerful moments our volunteers share with patients across the Bay Area.</p>
+  </div>
+  <div class="video-grid stagger">
+    <div class="video-card" onclick="openModal('Autumn Leaves – Sunrise Care Center', 'December 2024')">
+      <div class="video-thumb">
+        <div class="play-btn">
+          <svg width="16" height="18" viewBox="0 0 16 18"><path d="M0 0L16 9L0 18V0Z"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <p class="video-title">Autumn Leaves</p>
+        <p class="video-meta">Sunrise Care Center · December 2024</p>
+      </div>
+    </div>
+    <div class="video-card" onclick="openModal('Moon River – Bay Valley Hospice', 'October 2024')">
+      <div class="video-thumb" style="background:linear-gradient(135deg,#2a3838,#1c2a2a)">
+        <div class="play-btn">
+          <svg width="16" height="18" viewBox="0 0 16 18"><path d="M0 0L16 9L0 18V0Z"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <p class="video-title">Moon River</p>
+        <p class="video-meta">Bay Valley Hospice · October 2024</p>
+      </div>
+    </div>
+    <div class="video-card" onclick="openModal('What a Wonderful World – Memory Garden', 'September 2024')">
+      <div class="video-thumb" style="background:linear-gradient(135deg,#2e2828,#1e1a18)">
+        <div class="play-btn">
+          <svg width="16" height="18" viewBox="0 0 16 18"><path d="M0 0L16 9L0 18V0Z"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <p class="video-title">What a Wonderful World</p>
+        <p class="video-meta">Memory Garden · September 2024</p>
+      </div>
+    </div>
+    <div class="video-card" onclick="openModal('La Vie en Rose – Pacific Care', 'August 2024')">
+      <div class="video-thumb" style="background:linear-gradient(135deg,#2a2a38,#1a1c2e)">
+        <div class="play-btn">
+          <svg width="16" height="18" viewBox="0 0 16 18"><path d="M0 0L16 9L0 18V0Z"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <p class="video-title">La Vie en Rose</p>
+        <p class="video-meta">Pacific Care · August 2024</p>
+      </div>
+    </div>
+    <div class="video-card" onclick="openModal('Over the Rainbow – Harvest Hospice', 'June 2024')">
+      <div class="video-thumb" style="background:linear-gradient(135deg,#283028,#1a221a)">
+        <div class="play-btn">
+          <svg width="16" height="18" viewBox="0 0 16 18"><path d="M0 0L16 9L0 18V0Z"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <p class="video-title">Over the Rainbow</p>
+        <p class="video-meta">Harvest Hospice · June 2024</p>
+      </div>
+    </div>
+    <div class="video-card" onclick="openModal('Spring Concert Highlights – Multiple Sites', 'May 2024')">
+      <div class="video-thumb" style="background:linear-gradient(135deg,#302820,#221a14)">
+        <div class="play-btn">
+          <svg width="16" height="18" viewBox="0 0 16 18"><path d="M0 0L16 9L0 18V0Z"/></svg>
+        </div>
+      </div>
+      <div class="video-info">
+        <p class="video-title">Spring Concert Highlights</p>
+        <p class="video-meta">Multiple Sites · May 2024</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section id="partners">
+  <div class="reveal" style="text-align:center;max-width:560px;margin:0 auto 1rem">
+    <p class="section-label">Our Partners</p>
+    <h2 class="section-title">The <em>Organizations</em> We Serve</h2>
+    <p class="section-body" style="margin:0 auto">We are grateful to work alongside these compassionate Bay Area facilities who open their doors — and their patients' lives — to us.</p>
+  </div>
+  <div class="partners-grid stagger">
+    <div class="partner-card">
+      <div class="partner-icon">🌅</div>
+      <div class="partner-name">Sunrise Care Center</div>
+      <div class="partner-type">Memory Care · Oakland</div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-icon">🌿</div>
+      <div class="partner-name">Bay Valley Hospice</div>
+      <div class="partner-type">Hospice Care · Berkeley</div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-icon">🌸</div>
+      <div class="partner-name">Memory Garden</div>
+      <div class="partner-type">Alzheimer's Care · San Francisco</div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-icon">🌊</div>
+      <div class="partner-name">Pacific Care</div>
+      <div class="partner-type">End of Life Care · Richmond</div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-icon">🍂</div>
+      <div class="partner-name">Harvest Hospice</div>
+      <div class="partner-type">Palliative Care · El Cerrito</div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-icon">🎵</div>
+      <div class="partner-name">UC Berkeley Music Dept.</div>
+      <div class="partner-type">Academic Partner</div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-icon">🏫</div>
+      <div class="partner-name">School of Social Welfare</div>
+      <div class="partner-type">UC Berkeley Partner</div>
+    </div>
+    <div class="partner-card">
+      <div class="partner-icon">💛</div>
+      <div class="partner-name">Alzheimer's Assoc.</div>
+      <div class="partner-type">Northern California Chapter</div>
+    </div>
+  </div>
+</section>
+
+<!-- GET INVOLVED -->
+<section id="get-involved">
+  <div>
+    <p class="section-label">Get Involved</p>
+    <h2 class="section-title reveal">Be Part of Something <em>Meaningful</em></h2>
+    <p class="section-body reveal">Whether you play an instrument, sing, or simply want to make a difference, there's a place for you in Healing Harmonies. No prior hospice experience required — just an open heart and a love of music.</p>
+    <ul class="roles-list stagger">
+      <li class="role-item">
+        <span class="role-icon">🎸</span>
+        <div>
+          <div class="role-name">Performing Volunteer</div>
+          <div class="role-desc">Play solo or in small groups at partner facilities. Any instrument or vocal style welcome.</div>
+        </div>
+      </li>
+      <li class="role-item">
+        <span class="role-icon">📋</span>
+        <div>
+          <div class="role-name">Event Coordinator</div>
+          <div class="role-desc">Help plan and organize concerts, logistics, and scheduling across our partner sites.</div>
+        </div>
+      </li>
+      <li class="role-item">
+        <span class="role-icon">📢</span>
+        <div>
+          <div class="role-name">Outreach & Advocacy</div>
+          <div class="role-desc">Represent Healing Harmonies on campus, grow our presence, and help us find new partners.</div>
+        </div>
+      </li>
+      <li class="role-item">
+        <span class="role-icon">📸</span>
+        <div>
+          <div class="role-name">Media & Documentation</div>
+          <div class="role-desc">Capture performances (where permitted), manage social media, and help tell our story.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="involvement-form reveal-right">
+    <p class="form-title">Express Your Interest</p>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" placeholder="Your name">
+    </div>
+    <div class="form-group">
+      <label>Berkeley Email</label>
+      <input type="email" placeholder="you@berkeley.edu">
+    </div>
+    <div class="form-group">
+      <label>Instrument / Voice Part</label>
+      <input type="text" placeholder="e.g. Guitar, Violin, Soprano...">
+    </div>
+    <div class="form-group">
+      <label>Role of Interest</label>
+      <select>
+        <option value="">Select a role...</option>
+        <option>Performing Volunteer</option>
+        <option>Event Coordinator</option>
+        <option>Outreach & Advocacy</option>
+        <option>Media & Documentation</option>
+        <option>Not sure yet</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Tell Us About Yourself</label>
+      <textarea placeholder="Share why you want to get involved, your musical background, or anything else you'd like us to know..."></textarea>
+    </div>
+    <button class="form-submit" onclick="submitForm(this)">Send Application →</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Healing <span>Harmonies</span></div>
+    <div class="footer-tagline">A UC Berkeley Student Organization · Est. 2024</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Our Work</a></li>
+    <li><a href="#performances">Performances</a></li>
+    <li><a href="#partners">Partners</a></li>
+    <li><a href="#get-involved">Join</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 Healing Harmonies. All rights reserved.</div>
+</footer>
+
+<!-- VIDEO MODAL -->
+<div class="modal-overlay" id="videoModal" onclick="closeModal(event)">
+  <div class="modal-content">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-video-placeholder">
+      <span style="font-size:3rem">🎵</span>
+      <p id="modalTitle" style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--cream)"></p>
+      <p id="modalMeta"></p>
+      <p style="margin-top:1rem;font-size:0.78rem">Video content will be embedded here.<br>Upload performance clips to activate playback.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // NAV scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Intersection Observer for scroll reveals
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Modal
+  function openModal(title, meta) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalMeta').textContent = meta;
+    document.getElementById('videoModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal(e) {
+    if (!e || e.target === document.getElementById('videoModal') || e.target.classList.contains('modal-close')) {
+      document.getElementById('videoModal').classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal({ target: document.getElementById('videoModal') });
+  });
+
+  // Form
+  function submitForm(btn) {
+    btn.textContent = '✓ Thank you! We\'ll be in touch.';
+    btn.style.background = 'var(--terracotta)';
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>
